@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>javaScript Function</h1>
+
+    <script>
+      let x = 10;
+      let y = 20;
+      let a = 30;
+      let b = 40;
+      function sum(x, y) {
+        let z = x + y;
+        console.log(z);
+        printTopage("the multiplication" + x + "and" + y + "equals" + z);
+        return z;
+      }
+      function multiplay(a, b) {
+        let c = a * b;
+        console.log(c);
+        printTopage("the multiplication" + a + "and" + b + "equals" + c);
+        return c;
+      }
+      function compare(z, c) {
+        if (z > c) {
+          console.log(z);
+          printTopage("the larger number is the sum:" + z);
+        } else {
+          console.log(c);
+          printTopage("the larger number is the  multiplication: " + c);
+        }
+      }
+      function printTopage(text) {
+        let p = document.createElement("p");
+        p.textContent = text;
+        document.body.appendChild(p);
+        console.log(text);
+      }
+      let result1 = sum(x, y);
+      let result2 = multiplay(a, b);
+      let result3 = compare(result1, result2);
+    </script>
+  </body>
+</html>
