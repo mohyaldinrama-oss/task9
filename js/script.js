@@ -346,18 +346,16 @@ function switchScreen(hideScreen, showScreen) {
     if (showScreen) showScreen.classList.add("active");
   }, 200);
 }
-
 function playSound(id) {
   const sound = document.getElementById(id);
   if (sound) {
-    sound.currentTime = 0;
-    sound.play().catch((e) => console.log("الصوت بانتظار الرفع"));
+    sound.currentTime = 0; // إعادة الصوت من البداية عند كل نقرة
+    sound.play().catch((e) => console.log("Sound error"));
 
-    if (id === "correct-sound") {
-      setTimeout(() => {
-        sound.pause();
-        sound.currentTime = 0;
-      }, 2000);
-    }
+    // تشغيل مؤقت لمدة ثانيتين (2000 مللي ثانية) لإيقاف أي صوت يعمل فوراً
+    setTimeout(() => {
+      sound.pause();
+      sound.currentTime = 0;
+    }, 2000);
   }
 }
